@@ -1,0 +1,7 @@
+[
+  { "kode": "HEMAT5", "judul": "Diskon 5%", "persen": 5, "tetap": 0, "maks": 10000, "min": 20000 },
+  { "kode": "KASETBARU", "judul": "Potong Rp3.000", "persen": 0, "tetap": 3000, "maks": 3000, "min": 30000 },
+  { "kode": "BORONGAN", "judul": "Diskon 8%", "persen": 8, "tetap": 0, "maks": 25000, "min": 200000 },
+  { "kode": "SEPULUH", "judul": "Diskon 10%", "persen": 10, "tetap": 0, "maks": 7500, "min": 15000 },
+  { "kode": "KOINEKSTRA", "judul": "Potong Rp7.000", "persen": 0, "tetap": 7000, "maks": 7000, "min": 75000 }
+]

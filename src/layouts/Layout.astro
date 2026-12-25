@@ -1,0 +1,55 @@
+---
+import '@fontsource/dela-gothic-one/latin-400.css';
+import '@fontsource-variable/rubik/wght.css';
+import '@fontsource/dm-mono/latin-400.css';
+import '@fontsource/dm-mono/latin-500.css';
+import '../styles/site.css';
+import { settings, url } from '../site';
+interface Props { judul: string; desk: string; hal?: string }
+const { judul, desk, hal = '' } = Astro.props;
+---
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{judul === settings.nama ? judul : `${judul} | ${settings.nama}`}</title>
+    <meta name="description" content={desk} />
+    <meta name="theme-color" content="#e8dfff" />
+    <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
+    {settings.demo && <meta name="robots" content="noindex" />}
+    <script is:inline>
+      // Browser membatalkan animasi pindah halaman saat tab tersembunyi; itu bukan kesalahan.
+      for (const n of ['pageswap', 'pagereveal']) addEventListener(n, (e) => {
+        for (const janji of ['ready', 'finished']) e.viewTransition?.[janji].catch(() => {});
+      });
+    </script>
+  </head>
+  <body>
+    <a class="lewati" href="#isi">Langsung ke isi</a>
+    {settings.demo && <p class="demo">Ini demo. Harga hanya contoh dan tidak ada uang yang berpindah.</p>}
+    <header class="atas wrap">
+      <a class="merek" href={url()}>{settings.nama}</a>
+      <nav aria-label="Menu utama">
+        <a href={url('#rak')} aria-current={hal === 'game' ? 'true' : undefined}>Game</a>
+        <a href={url('#promo')}>Promo</a>
+        <a href={url('cek/')} aria-current={hal === 'cek' ? 'page' : undefined}>Cek transaksi</a>
+      </nav>
+      <a class="menu-akun" id="menu-akun" href={url('akun/')} aria-current={hal === 'akun' ? 'page' : undefined}>Masuk</a>
+    </header>
+    <main id="isi" tabindex="-1"><slot /></main>
+    <footer class="bawah">
+      <div class="wrap">
+        <p class="bawah-nama">{settings.nama}</p>
+        <p>Karya portofolio, tidak berafiliasi dengan penerbit game mana pun. Nama dan ikon game adalah milik penerbitnya masing-masing.</p>
+        <p>© {new Date().getFullYear()} Dibuat oleh {settings.pembuat}</p>
+      </div>
+    </footer>
+  </body>
+</html>
+<script>
+  import { perbaruiMenu } from '../scripts/akun';
+  perbaruiMenu();
+  addEventListener('storage', perbaruiMenu);
+  addEventListener('pageshow', perbaruiMenu);
+</script>

@@ -1,0 +1,247 @@
+[
+  {
+    "id": "mobile-legends",
+    "nama": "Mobile Legends",
+    "penerbit": "Moonton",
+    "kategori": "ponsel",
+    "satuan": "Diamond",
+    "warna": "#2f6fdb",
+    "akun": [
+      {"key": "id", "label": "User ID", "contoh": "12345678", "angka": true, "pola": "^\\d{6,12}$", "pesan": "User ID berisi 6 sampai 12 angka."},
+      {"key": "zona", "label": "Zone ID", "contoh": "1234", "angka": true, "pola": "^\\d{3,5}$", "pesan": "Zone ID berisi 3 sampai 5 angka."}
+    ],
+    "bantuan": "Buka profil di dalam game. Angka di dalam kurung adalah Zone ID.",
+    "paket": [
+      {"jumlah": 5, "harga": 1500},
+      {"jumlah": 28, "harga": 8000},
+      {"jumlah": 59, "harga": 16500},
+      {"jumlah": 86, "harga": 23500},
+      {"jumlah": 172, "harga": 47000},
+      {"jumlah": 257, "harga": 69000},
+      {"jumlah": 344, "harga": 93000},
+      {"jumlah": 706, "harga": 187000},
+      {"jumlah": 2195, "harga": 560000}
+    ]
+  },
+  {
+    "id": "free-fire",
+    "nama": "Free Fire",
+    "penerbit": "Garena",
+    "kategori": "ponsel",
+    "satuan": "Diamond",
+    "warna": "#f07c1b",
+    "akun": [
+      {"key": "id", "label": "Player ID", "contoh": "123456789", "angka": true, "pola": "^\\d{6,12}$", "pesan": "Player ID berisi 6 sampai 12 angka."}
+    ],
+    "bantuan": "Buka profil di dalam game. Player ID ada di bawah nama.",
+    "paket": [
+      {"jumlah": 5, "harga": 1000},
+      {"jumlah": 50, "harga": 7000},
+      {"jumlah": 70, "harga": 9500},
+      {"jumlah": 140, "harga": 19000},
+      {"jumlah": 355, "harga": 47000},
+      {"jumlah": 720, "harga": 94000},
+      {"jumlah": 1450, "harga": 188000},
+      {"jumlah": 7290, "harga": 935000}
+    ]
+  },
+  {
+    "id": "pubg-mobile",
+    "nama": "PUBG Mobile",
+    "penerbit": "Tencent Games",
+    "kategori": "ponsel",
+    "satuan": "UC",
+    "warna": "#c9a227",
+    "akun": [
+      {"key": "id", "label": "Player ID", "contoh": "5123456789", "angka": true, "pola": "^\\d{8,12}$", "pesan": "Player ID berisi 8 sampai 12 angka."}
+    ],
+    "bantuan": "Buka profil di dalam game. Player ID ada di bawah nama.",
+    "paket": [
+      {"jumlah": 60, "harga": 15500},
+      {"jumlah": 325, "harga": 77000},
+      {"jumlah": 660, "harga": 154000},
+      {"jumlah": 1800, "harga": 385000},
+      {"jumlah": 3850, "harga": 770000}
+    ]
+  },
+  {
+    "id": "genshin-impact",
+    "nama": "Genshin Impact",
+    "penerbit": "HoYoverse",
+    "kategori": "ponsel",
+    "satuan": "Genesis Crystal",
+    "warna": "#1f9e9a",
+    "akun": [
+      {"key": "id", "label": "UID", "contoh": "812345678", "angka": true, "pola": "^\\d{9,10}$", "pesan": "UID berisi 9 sampai 10 angka."},
+      {"key": "server", "label": "Server", "opsi": ["Asia", "America", "Europe", "TW, HK, MO"]}
+    ],
+    "bantuan": "UID ada di pojok kanan bawah layar game.",
+    "paket": [
+      {"jumlah": 60, "harga": 14500},
+      {"jumlah": 330, "harga": 72000},
+      {"jumlah": 1090, "harga": 225000},
+      {"jumlah": 2240, "harga": 435000},
+      {"jumlah": 3880, "harga": 720000},
+      {"jumlah": 8080, "harga": 1420000}
+    ]
+  },
+  {
+    "id": "honkai-star-rail",
+    "nama": "Honkai: Star Rail",
+    "penerbit": "HoYoverse",
+    "kategori": "ponsel",
+    "satuan": "Oneiric Shard",
+    "warna": "#5b3fa8",
+    "akun": [
+      {"key": "id", "label": "UID", "contoh": "812345678", "angka": true, "pola": "^\\d{9,10}$", "pesan": "UID berisi 9 sampai 10 angka."},
+      {"key": "server", "label": "Server", "opsi": ["Asia", "America", "Europe", "TW, HK, MO"]}
+    ],
+    "bantuan": "UID ada di pojok kiri bawah layar game.",
+    "paket": [
+      {"jumlah": 60, "harga": 14500},
+      {"jumlah": 330, "harga": 72000},
+      {"jumlah": 1090, "harga": 225000},
+      {"jumlah": 2240, "harga": 435000},
+      {"jumlah": 3880, "harga": 720000}
+    ]
+  },
+  {
+    "id": "valorant",
+    "nama": "Valorant",
+    "penerbit": "Riot Games",
+    "kategori": "pc",
+    "satuan": "Points",
+    "warna": "#e0455a",
+    "akun": [
+      {"key": "id", "label": "Riot ID", "contoh": "NamaKamu#1234", "pola": "^.{3,16}#[A-Za-z0-9]{3,5}$", "pesan": "Tulis Riot ID lengkap dengan tagar, misalnya NamaKamu#1234."}
+    ],
+    "bantuan": "Riot ID terlihat di daftar teman, lengkap dengan tagarnya.",
+    "paket": [
+      {"jumlah": 475, "harga": 54000},
+      {"jumlah": 1000, "harga": 109000},
+      {"jumlah": 2050, "harga": 215000},
+      {"jumlah": 3650, "harga": 375000},
+      {"jumlah": 5350, "harga": 540000}
+    ]
+  },
+  {
+    "id": "roblox",
+    "nama": "Roblox",
+    "penerbit": "Roblox Corporation",
+    "kategori": "pc",
+    "satuan": "Robux",
+    "warna": "#1d3fc0",
+    "akun": [
+      {"key": "id", "label": "Username", "contoh": "namakamu", "pola": "^[A-Za-z0-9_]{3,20}$", "pesan": "Username berisi 3 sampai 20 huruf, angka, atau garis bawah."}
+    ],
+    "bantuan": "Pakai username, bukan nama tampilan.",
+    "paket": [
+      {"jumlah": 80, "harga": 15000},
+      {"jumlah": 400, "harga": 73000},
+      {"jumlah": 800, "harga": 146000},
+      {"jumlah": 1700, "harga": 290000},
+      {"jumlah": 4500, "harga": 725000}
+    ]
+  },
+  {
+    "id": "honor-of-kings",
+    "nama": "Honor of Kings",
+    "penerbit": "Tencent Games",
+    "kategori": "ponsel",
+    "satuan": "Token",
+    "warna": "#b8322a",
+    "akun": [
+      {"key": "id", "label": "UID", "contoh": "1234567890", "angka": true, "pola": "^\\d{8,20}$", "pesan": "UID berisi 8 sampai 20 angka."}
+    ],
+    "bantuan": "Buka profil di dalam game, lalu salin UID.",
+    "paket": [
+      {"jumlah": 16, "harga": 3500},
+      {"jumlah": 80, "harga": 16000},
+      {"jumlah": 240, "harga": 47000},
+      {"jumlah": 400, "harga": 78000},
+      {"jumlah": 830, "harga": 155000},
+      {"jumlah": 1245, "harga": 232000}
+    ]
+  },
+  {
+    "id": "codm",
+    "nama": "Call of Duty Mobile",
+    "penerbit": "Garena",
+    "kategori": "ponsel",
+    "satuan": "CP",
+    "warna": "#4c5b3a",
+    "akun": [
+      {"key": "id", "label": "UID", "contoh": "6712345678901", "angka": true, "pola": "^\\d{8,20}$", "pesan": "UID berisi 8 sampai 20 angka."}
+    ],
+    "bantuan": "Buka profil di dalam game, lalu salin UID.",
+    "paket": [
+      {"jumlah": 31, "harga": 5000},
+      {"jumlah": 63, "harga": 10000},
+      {"jumlah": 128, "harga": 20000},
+      {"jumlah": 321, "harga": 50000},
+      {"jumlah": 645, "harga": 100000},
+      {"jumlah": 1373, "harga": 200000}
+    ]
+  },
+  {
+    "id": "fc-mobile",
+    "nama": "EA SPORTS FC Mobile",
+    "penerbit": "Electronic Arts",
+    "kategori": "ponsel",
+    "satuan": "FC Points",
+    "warna": "#127a4b",
+    "akun": [
+      {"key": "id", "label": "UID", "contoh": "1234567890", "angka": true, "pola": "^\\d{8,20}$", "pesan": "UID berisi 8 sampai 20 angka."}
+    ],
+    "bantuan": "Buka pengaturan di dalam game, lalu salin UID.",
+    "paket": [
+      {"jumlah": 40, "harga": 7000},
+      {"jumlah": 100, "harga": 16000},
+      {"jumlah": 520, "harga": 79000},
+      {"jumlah": 1070, "harga": 157000},
+      {"jumlah": 2200, "harga": 315000}
+    ]
+  },
+  {
+    "id": "steam-wallet",
+    "nama": "Steam Wallet",
+    "penerbit": "Valve",
+    "kategori": "voucher",
+    "satuan": "",
+    "warna": "#27506f",
+    "akun": [
+      {"key": "email", "label": "Email penerima kode", "contoh": "nama@contoh.com", "jenis": "email", "pola": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$", "pesan": "Tulis email lengkap, misalnya nama@contoh.com."}
+    ],
+    "bantuan": "Kode voucher dikirim ke email ini.",
+    "paket": [
+      {"jumlah": 12000, "harga": 14500},
+      {"jumlah": 45000, "harga": 50000},
+      {"jumlah": 60000, "harga": 66000},
+      {"jumlah": 90000, "harga": 98000},
+      {"jumlah": 120000, "harga": 131000},
+      {"jumlah": 250000, "harga": 270000},
+      {"jumlah": 400000, "harga": 430000}
+    ]
+  },
+  {
+    "id": "google-play",
+    "nama": "Google Play",
+    "penerbit": "Google",
+    "kategori": "voucher",
+    "satuan": "",
+    "warna": "#e2a100",
+    "akun": [
+      {"key": "email", "label": "Email penerima kode", "contoh": "nama@contoh.com", "jenis": "email", "pola": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$", "pesan": "Tulis email lengkap, misalnya nama@contoh.com."}
+    ],
+    "bantuan": "Kode voucher dikirim ke email ini.",
+    "paket": [
+      {"jumlah": 10000, "harga": 11500},
+      {"jumlah": 20000, "harga": 21500},
+      {"jumlah": 50000, "harga": 52000},
+      {"jumlah": 100000, "harga": 102500},
+      {"jumlah": 150000, "harga": 153000},
+      {"jumlah": 300000, "harga": 304000},
+      {"jumlah": 500000, "harga": 506000}
+    ]
+  }
+]

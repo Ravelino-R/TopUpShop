@@ -1,0 +1,96 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Kaset from '../components/Kaset.astro';
+import Gambar from '../components/Gambar.astro';
+import { semuaGame, promo, url } from '../site';
+import { rupiah, dapatApa, namaPaket } from '../lib/harga.mjs';
+const awal = semuaGame[0];
+const uang = 50000;
+const kategori = [['semua', 'Semua'], ['ponsel', 'Game ponsel'], ['pc', 'Game PC'], ['voucher', 'Voucher']];
+---
+<Layout judul="TopUpShop" desk="Demo top up game: pilih kaset, isi akun, tekan nominal, dan struk langsung tercetak." hal="game">
+  <section class="pembuka wrap">
+    <div class="pembuka-teks">
+      <h1>Colok kaset, isi diamond.</h1>
+      <p>Pilih game di rak, sisanya dikerjakan mesin.</p>
+      <form class="cari" role="search" id="cari">
+        <label for="kata">Cari game atau voucher</label>
+        <input id="kata" name="kata" type="search" placeholder="Misalnya Valorant" autocomplete="off" />
+        <fieldset class="saring">
+          <legend class="sr">Kategori</legend>
+          {kategori.map(([v, l], i) => <label><input class="sr" type="radio" name="kategori" value={v} checked={i === 0} /><span>{l}</span></label>)}
+        </fieldset>
+      </form>
+    </div>
+    <div class="mesin-kecil" id="mesin-kecil">
+      <div class="layar">
+        <div class="layar-gambar" id="layar-gambar"><Gambar id={awal.id} /></div>
+        <div class="layar-teks">
+          <p class="layar-nama" id="layar-nama">{awal.nama}</p>
+          <p id="layar-harga">Mulai {rupiah(awal.paket[0].harga)}</p>
+        </div>
+      </div>
+      <div class="mesin-panel">
+        <span class="celah" aria-hidden="true"></span>
+        <a class="tombol" id="layar-tombol" href={url(`game/${awal.id}/`)}>Masukkan kaset</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="rak-bagian" id="rak" aria-labelledby="rak-judul">
+    <div class="wrap rak-kepala">
+      <h2 class="sr" id="rak-judul">Rak kaset</h2>
+      <p id="jumlah" role="status">{semuaGame.length} kaset di rak</p>
+      <div class="rak-geser">
+        <button type="button" class="bulat" data-geser="-1" aria-label="Geser rak ke kiri"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
+        <button type="button" class="bulat" data-geser="1" aria-label="Geser rak ke kanan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button>
+      </div>
+    </div>
+    <div class="wrap"><div class="rak-bingkai"><ul class="rak" id="rak-isi">
+      {semuaGame.map((g) => (
+        <li data-id={g.id}>
+          <a href={url(`game/${g.id}/`)} draggable="false"><Kaset game={g} /><span class="harga-kaset">Mulai {rupiah(g.paket[0].harga)}</span></a>
+        </li>
+      ))}
+    </ul></div></div>
+    <p class="rak-kosong wrap" id="kosong" hidden>Kasetnya belum ada di rak. <button type="button" class="tautan" id="reset">Tampilkan semua</button></p>
+  </section>
+
+  <section class="promo wrap" id="promo" aria-labelledby="promo-judul">
+    <div class="promo-kepala">
+      <h2 id="promo-judul">Karcis promo hari ini</h2>
+      <p>Berganti dalam <span class="jam" id="jam" role="timer">--:--:--</span></p>
+    </div>
+    <ul class="karcis-baris">
+      {promo.map((p, i) => (
+        <li class="karcis" hidden={i > 2}>
+          <div><h3>{p.judul}</h3><p>Belanja mulai {rupiah(p.min)}{p.persen ? `, maksimal ${rupiah(p.maks)}` : ''}</p></div>
+          <button type="button" data-kode={p.kode}><span class="kode">{p.kode}</span><span class="aksi">Ambil</span></button>
+        </li>
+      ))}
+    </ul>
+    <p class="sr" role="status" id="promo-status"></p>
+  </section>
+
+  <section class="uang" aria-labelledby="uang-judul">
+    <div class="wrap">
+      <h2 id="uang-judul">Punya <span class="utuh"><output for="uang" id="uang-nilai">{rupiah(uang)}</output>,</span> dapat apa?</h2>
+      <label for="uang">Geser sesuai uang yang ada</label>
+      <input type="range" id="uang" min="10000" max="500000" step="5000" value={uang} />
+      <ul class="dapat" id="dapat">
+        {semuaGame.map((g) => {
+          const p = dapatApa(g, uang);
+          return (
+            <li data-id={g.id} class:list={{ kurang: !p }}>
+              <a href={url(`game/${g.id}/`) + (p ? `?nominal=${p.jumlah}` : '')}>
+                <span class="dapat-gambar"><Gambar id={g.id} malas /></span>
+                <span><span class="dapat-nama">{g.nama}</span><span class="dapat-isi">{p ? namaPaket(g, p) : `Mulai ${rupiah(g.paket[0].harga)}`}</span></span>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </section>
+</Layout>
+<script>import '../scripts/beranda';</script>

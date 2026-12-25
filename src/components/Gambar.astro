@@ -1,0 +1,7 @@
+---
+// Ikon resmi game dari public/ikon. Namanya selalu tertulis di sebelahnya, jadi alt dikosongkan.
+import { url } from '../site';
+interface Props { id: string; malas?: boolean }
+const { id, malas = false } = Astro.props;
+---
+<img src={url(`ikon/${id}.webp`)} alt="" width="400" height="400" loading={malas ? 'lazy' : undefined} decoding="async" draggable="false" />

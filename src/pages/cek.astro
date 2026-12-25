@@ -1,0 +1,29 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Struk from '../components/Struk.astro';
+import { url } from '../site';
+---
+<Layout judul="Cek transaksi" desk="Cari transaksi simulasi dengan nomor struk." hal="cek">
+  <div class="wrap cek">
+    <div>
+      <h1>Cek transaksi</h1>
+      <form class="cek-form" id="cek">
+        <label for="nomor">Nomor struk</label>
+        <div><input id="nomor" name="nomor" type="text" placeholder="TUS-251226-ABCDE" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="30" aria-describedby="cek-pesan" /><button class="tombol">Cari</button></div>
+        <p class="salah" id="cek-pesan" role="status"></p>
+      </form>
+      <section aria-labelledby="riwayat-judul">
+        <h2 id="riwayat-judul">Riwayat akun Anda</h2>
+        <p id="riwayat-tamu"><a href={url('akun/')}>Masuk</a> untuk melihat riwayat Anda.</p>
+        <p id="riwayat-kosong" hidden>Belum ada transaksi. <a href={url('#rak')}>Pilih kaset di rak</a></p>
+        <ul class="riwayat" id="riwayat"></ul>
+        <button type="button" class="tautan" id="hapus" hidden>Hapus riwayat</button>
+      </section>
+    </div>
+    <div class="pencetak" id="hasil" hidden>
+      <span class="pencetak-celah" aria-hidden="true"></span>
+      <div class="pencetak-kertas" id="kertas" tabindex="-1"><Struk /></div>
+    </div>
+  </div>
+</Layout>
+<script>import '../scripts/cek';</script>

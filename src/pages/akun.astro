@@ -1,0 +1,24 @@
+---
+import Layout from '../layouts/Layout.astro';
+import FormAkun from '../components/FormAkun.astro';
+import { url } from '../site';
+---
+<Layout judul="Akun" desk="Masuk atau buat akun demo untuk top up." hal="akun">
+  <div class="wrap akun">
+    <section class="kartu" id="tamu" aria-labelledby="tamu-judul">
+      <h1 id="tamu-judul">Masuk dulu, baru top up</h1>
+      <FormAkun />
+    </section>
+    <section class="kartu" id="profil" aria-labelledby="profil-judul" hidden>
+      <h1 id="profil-judul" tabindex="-1">Halo</h1>
+      <p id="profil-email"></p>
+      <p id="profil-jumlah"></p>
+      <div class="akun-aksi">
+        <a class="tombol" href={url('#rak')}>Pilih kaset</a>
+        <a class="tombol tombol-garis" href={url('cek/')}>Lihat transaksi</a>
+        <button type="button" class="tombol tombol-garis" id="keluar">Keluar</button>
+      </div>
+    </section>
+  </div>
+</Layout>
+<script>import '../scripts/halaman-akun';</script>

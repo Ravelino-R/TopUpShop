@@ -1,0 +1,12 @@
+---
+import Gambar from './Gambar.astro';
+import type { Game } from '../site';
+interface Props { game: Game }
+const { game } = Astro.props;
+---
+<span class="kaset" style={`--k:${game.warna}`}>
+  <span class="kaset-label">
+    <Gambar id={game.id} />
+    <span class="kaset-nama">{game.nama}</span>
+  </span>
+</span>

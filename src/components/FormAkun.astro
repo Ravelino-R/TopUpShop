@@ -1,0 +1,28 @@
+---
+// Form masuk dan daftar, dipakai di halaman akun dan di jendela sebelum bayar. Dijalankan pasangForm() di scripts/akun.ts.
+const isian = {
+  masuk: [['email', 'Email', 'email', 'username'], ['sandi', 'Kata sandi', 'password', 'current-password']],
+  daftar: [['nama', 'Nama', 'text', 'name'], ['email', 'Email', 'email', 'username'], ['sandi', 'Kata sandi, minimal 8 karakter', 'password', 'new-password']],
+} as const;
+---
+<div class="akun-form" data-akun>
+  <div class="akun-pilih" role="group" aria-label="Masuk atau daftar">
+    <button type="button" data-pilih="masuk" aria-pressed="true">Masuk</button>
+    <button type="button" data-pilih="daftar" aria-pressed="false">Daftar</button>
+  </div>
+  {(['masuk', 'daftar'] as const).map((mode) => (
+    <form data-mode={mode} hidden={mode === 'daftar'} novalidate>
+      {isian[mode].map(([k, label, jenis, isi]) => (
+        <div class="kolom">
+          <label for={`${mode}-${k}`}>{label}</label>
+          <input id={`${mode}-${k}`} name={k} type={jenis} autocomplete={isi} maxlength="100" aria-describedby={`${mode}-${k}-salah`} />
+          <p class="salah" id={`${mode}-${k}-salah`}></p>
+        </div>
+      ))}
+      <label class="centang"><input type="checkbox" data-lihat /> Tampilkan kata sandi</label>
+      <p class="salah" data-umum role="alert"></p>
+      <button class="tombol tombol-lebar" type="submit">{mode === 'masuk' ? 'Masuk' : 'Buat akun'}</button>
+    </form>
+  ))}
+  <p class="bantuan">Akun demo ini hanya ada di browser ini dan tidak bisa dipulihkan. Jangan pakai kata sandi asli Anda.</p>
+</div>

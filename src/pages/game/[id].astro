@@ -1,0 +1,109 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Kaset from '../../components/Kaset.astro';
+import FormAkun from '../../components/FormAkun.astro';
+import Struk from '../../components/Struk.astro';
+import { semuaGame, bayar, url, type Game } from '../../site';
+import { rupiah, namaPaket, biayaTeks } from '../../lib/harga.mjs';
+export const getStaticPaths = () => semuaGame.map((game) => ({ params: { id: game.id }, props: { game } }));
+const { game } = Astro.props as { game: Game };
+const grup = [...new Set(bayar.map((b) => b.grup))];
+---
+<Layout judul={`Top up ${game.nama}`} desk={`Demo top up ${game.nama}: isi akun, pilih nominal, dan lihat struknya tercetak.`} hal="game">
+  <div class="wrap meja">
+    <form class="mesin" id="mesin" data-game={game.id} novalidate>
+      <div class="mesin-atas">
+        <div class="lubang"><div class="lubang-kaset"><Kaset game={game} /></div><span class="lubang-bibir" aria-hidden="true"></span></div>
+        <div class="layar layar-besar">
+          <h1>{game.nama}</h1>
+          <p class="layar-penerbit">{game.penerbit}</p>
+          <p class="layar-pesan" id="pesan" role="status">Isi akun dulu</p>
+          <ol class="lampu" id="lampu" aria-hidden="true"><li></li><li></li><li></li></ol>
+        </div>
+      </div>
+
+      <fieldset class="panel" id="p-akun">
+        <legend>1. Akun</legend>
+        <div class="kolom-baris">
+          {game.akun.map((k) => (
+            <div class="kolom">
+              <label for={`a-${k.key}`}>{k.label}</label>
+              {k.opsi
+                ? <select id={`a-${k.key}`} name={k.key} aria-describedby={`e-${k.key}`}><option value="">Pilih server</option>{k.opsi.map((o) => <option>{o}</option>)}</select>
+                : <input id={`a-${k.key}`} name={k.key} type={k.jenis ?? 'text'} inputmode={k.angka ? 'numeric' : undefined} placeholder={k.contoh} autocomplete={k.jenis === 'email' ? 'email' : 'off'} spellcheck="false" maxlength="60" aria-describedby={`e-${k.key} bantuan`} />}
+              <p class="salah" id={`e-${k.key}`}></p>
+            </div>
+          ))}
+        </div>
+        <p class="bantuan" id="bantuan">{game.bantuan}</p>
+      </fieldset>
+
+      <fieldset class="panel" id="p-nominal" aria-describedby="e-nominal">
+        <legend>2. Nominal</legend>
+        <div class="nominal">
+          {game.paket.map((p) => (
+            <label><input class="sr" type="radio" name="nominal" value={p.jumlah} /><span class="tuts"><b>{namaPaket(game, p)}</b><span>{rupiah(p.harga)}</span></span></label>
+          ))}
+        </div>
+        <p class="salah" id="e-nominal"></p>
+      </fieldset>
+
+      <fieldset class="panel" id="p-metode" aria-describedby="e-metode">
+        <legend>3. Pembayaran</legend>
+        <p class="bantuan bantuan-atas">Angka di tombol adalah biaya tambahan.</p>
+        <div class="metode">
+          {grup.map((g) => (
+            <div class="metode-grup" role="group" aria-label={g}>
+              <p>{g}</p>
+              <div>
+                {bayar.filter((b) => b.grup === g).map((b) => (
+                  <label><input class="sr" type="radio" name="metode" value={b.id} /><span class="tuts tuts-kecil"><b>{b.nama}</b><span>{biayaTeks(b)}</span></span></label>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+        <p class="salah" id="e-metode"></p>
+        <div class="kolom kolom-promo">
+          <label for="kode">Kode promo, kalau ada</label>
+          <input id="kode" name="kode" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="Ketik kode" aria-describedby="e-kode" />
+          <p class="info" id="e-kode" role="status"></p>
+        </div>
+      </fieldset>
+    </form>
+
+    <aside class="pencetak" aria-label="Struk">
+      <span class="pencetak-celah" aria-hidden="true"></span>
+      <div class="pencetak-kertas" id="kertas" tabindex="-1"><Struk /></div>
+      <button class="tombol tombol-lebar" id="bayar" type="submit" form="mesin">Bayar (simulasi)</button>
+      <div class="selesai" id="selesai" hidden>
+        <p>Simpan nomor struk untuk mengecek transaksi.</p>
+        <button type="button" class="tombol tombol-lebar" id="salin">Salin nomor struk</button>
+        <a class="tombol tombol-garis" id="ke-cek" href={url('cek/')}>Cek transaksi</a>
+        <button type="button" class="tombol tombol-garis" id="lagi">Top up lagi</button>
+      </div>
+    </aside>
+  </div>
+
+  <div class="kasir" id="kasir"><p><span>Total</span><b id="kasir-total">-</b></p><button class="tombol" type="submit" form="mesin">Bayar (simulasi)</button></div>
+
+  <dialog class="dialog" id="dialog" aria-labelledby="d-judul">
+    <h2 id="d-judul">Simulasi pembayaran</h2>
+    <p id="d-teks"></p>
+    <div id="d-qr" hidden><svg class="qr" viewBox="0 0 21 21" role="img" aria-label="Gambar contoh kode QR, tidak bisa dibayar"></svg></div>
+    <p class="d-total" id="d-total"></p>
+    <p>Tidak ada uang yang ditagih.</p>
+    <div class="d-aksi">
+      <button type="button" class="tombol" id="d-ya">Anggap sudah dibayar</button>
+      <button type="button" class="tombol tombol-garis" id="d-batal">Batal</button>
+    </div>
+  </dialog>
+  <dialog class="dialog" id="dialog-akun" aria-labelledby="da-judul">
+    <h2 id="da-judul">Masuk dulu untuk bayar</h2>
+    <p class="da-teks">Pilihan Anda di mesin tetap tersimpan.</p>
+    <FormAkun />
+    <button type="button" class="tautan" id="da-batal">Kembali ke mesin</button>
+  </dialog>
+  <noscript><p class="wrap">Mesin ini butuh JavaScript untuk menghitung dan mencetak struk.</p></noscript>
+</Layout>
+<script>import '../../scripts/mesin';</script>

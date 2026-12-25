@@ -1,0 +1,11 @@
+[
+  { "id": "qris", "nama": "QRIS", "grup": "QRIS", "persen": 0.7, "tetap": 0, "min": 1000 },
+  { "id": "gopay", "nama": "GoPay", "grup": "E-wallet", "persen": 2, "tetap": 0, "min": 1000 },
+  { "id": "dana", "nama": "DANA", "grup": "E-wallet", "persen": 2, "tetap": 0, "min": 1000 },
+  { "id": "ovo", "nama": "OVO", "grup": "E-wallet", "persen": 2, "tetap": 0, "min": 1000 },
+  { "id": "bca", "nama": "BCA", "grup": "Transfer bank", "persen": 0, "tetap": 4000, "min": 10000 },
+  { "id": "mandiri", "nama": "Mandiri", "grup": "Transfer bank", "persen": 0, "tetap": 4000, "min": 10000 },
+  { "id": "bri", "nama": "BRI", "grup": "Transfer bank", "persen": 0, "tetap": 4000, "min": 10000 },
+  { "id": "telkomsel", "nama": "Telkomsel", "grup": "Pulsa", "persen": 15, "tetap": 0, "min": 5000 },
+  { "id": "xl", "nama": "XL", "grup": "Pulsa", "persen": 15, "tetap": 0, "min": 5000 }
+]

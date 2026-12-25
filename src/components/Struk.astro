@@ -1,0 +1,13 @@
+---
+// Kerangka struk; isinya ditulis oleh isiStruk() di scripts/struk.ts.
+const baris = [['game', 'Game'], ['akun', 'Akun'], ['paket', 'Isi'], ['metode', 'Bayar']];
+const uang = [['harga', 'Harga'], ['diskon', 'Diskon'], ['biaya', 'Biaya bayar']];
+---
+<div class="struk" data-struk>
+  <p class="struk-kepala">TopUpShop</p>
+  <p class="struk-nomor" data-s="nomor">Struk sementara</p>
+  <dl>{baris.map(([k, l]) => <div><dt>{l}</dt><dd data-s={k}>-</dd></div>)}</dl>
+  <dl class="struk-uang">{uang.map(([k, l]) => <div data-b={k}><dt>{l}</dt><dd data-s={k}>-</dd></div>)}</dl>
+  <dl class="struk-total"><div><dt>Total</dt><dd data-s="total">-</dd></div></dl>
+  <p class="cap" data-s="cap" hidden>Lunas (simulasi)</p>
+</div>
